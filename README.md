@@ -35,17 +35,17 @@ swimlane
     node e "完了" lane=back phase=p3 shape=enddot
 
     s -> n1
-    n1 -> n2
-    n2 -> d1 "審査を依頼"
-    d1 -> n4 "OK"
-    d1 -> n3 "NG"
-    n3 -> n2 "再見積"
-    n4 -> d2 "出荷を指示"
-    d2 -> n6 "あり"
-    d2 -> n5 "なし"
-    n5 -> n6 "入荷後"
+    n1 => n2
+    n2 => d1 "審査を依頼"
+    d1 => n4 "OK"
+    d1 ==> n3 "NG" color=#D32F2F
+    n3 --> n2 "再見積" color=#D32F2F
+    n4 => d2 "出荷を指示"
+    d2 => n6 "あり"
+    d2 ==> n5 "なし" color=#1565C0
+    n5 --> n6 "入荷後" color=#1565C0
     n6 --> n7 "出荷を通知"
-    n7 -> n8
+    n7 => n8
     n8 -> e
 ```
 
@@ -143,15 +143,20 @@ node <id> "<ラベル>" [lane=<laneId>] [phase=<phaseId>] [shape=<shape>] [color
 ### edge（接続）
 
 ```
-<fromId> -> <toId> ["<ラベル>"]
-<fromId> --> <toId> ["<ラベル>"]
+<fromId> -> <toId> ["<ラベル>"] [color=#RRGGBB]
 ```
 
 | 記法 | 意味 |
 |---|---|
 | `->` | 実線の矢印 |
 | `-->` | 破線の矢印 |
+| `=>` | 太い実線の矢印 |
+| `==>` | 太い破線の矢印 |
 | `"<ラベル>"` | 接続線上に表示するテキスト。省略可 |
+| `color=#RRGGBB` | 線の色。矢じりとラベルの枠も同じ色になる。省略可 |
+
+線が1本なら実線、2本なら破線。`=` にすると太くなります。
+Mermaid のフローチャートでは `-->` が実線・`==>` が太い実線ですが、こちらはどちらも逆の意味です。
 
 `<fromId>` / `<toId>` は `node` で定義した `<id>` を参照します。未定義のIDを指定した場合や、`lane=` / `phase=` が未定義のIDを参照している場合は、プレビュー上にエラーとして表示されます。
 
@@ -216,17 +221,17 @@ swimlane
     node e "Done" lane=back phase=p3 shape=enddot
 
     s -> n1
-    n1 -> n2
-    n2 -> d1 "Ask for review"
-    d1 -> n4 "OK"
-    d1 -> n3 "NG"
-    n3 -> n2 "Re-quote"
-    n4 -> d2 "Request shipment"
-    d2 -> n6 "Yes"
-    d2 -> n5 "No"
-    n5 -> n6 "On arrival"
+    n1 => n2
+    n2 => d1 "Ask for review"
+    d1 => n4 "OK"
+    d1 ==> n3 "NG" color=#D32F2F
+    n3 --> n2 "Re-quote" color=#D32F2F
+    n4 => d2 "Request shipment"
+    d2 => n6 "Yes"
+    d2 ==> n5 "No" color=#1565C0
+    n5 --> n6 "On arrival" color=#1565C0
     n6 --> n7 "Shipment notice"
-    n7 -> n8
+    n7 => n8
     n8 -> e
 ```
 
@@ -324,15 +329,20 @@ Values accepted by `shape=`:
 #### edge
 
 ```
-<fromId> -> <toId> ["<label>"]
-<fromId> --> <toId> ["<label>"]
+<fromId> -> <toId> ["<label>"] [color=#RRGGBB]
 ```
 
 | Notation | Meaning |
 |---|---|
 | `->` | Solid arrow |
 | `-->` | Dashed arrow |
+| `=>` | Thick solid arrow |
+| `==>` | Thick dashed arrow |
 | `"<label>"` | Text shown on the connecting line. Optional |
+| `color=#RRGGBB` | Line colour. The arrowhead and the label border follow it. Optional |
+
+One line means solid, two mean dashed, and `=` makes it thick.
+In Mermaid flowcharts `-->` is solid and `==>` is a thick solid line; here both mean the opposite.
 
 `<fromId>` / `<toId>` reference the `<id>`s defined with `node`. If an ID is undefined, or a `lane=` / `phase=` references an ID that hasn't been declared, the preview shows an error instead of the diagram.
 
