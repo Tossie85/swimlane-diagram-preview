@@ -1,4 +1,15 @@
 {
   "extension.displayName": "Swimlane Diagram Preview",
-  "extension.description": "Render ```swimlane fenced code blocks as diagrams directly in VS Code's built-in Markdown preview."
+  "extension.description": "Render ```swimlane fenced code blocks as diagrams in VS Code's built-in Markdown preview, and export the document to HTML or the diagrams to SVG / PNG.",
+  "command.category": "Swimlane",
+  "command.exportHtml.title": "Export Markdown to HTML (with diagrams)",
+  "config.mermaid": "Load mermaid.js in the exported HTML so that mermaid blocks become diagrams. The script tag is only added when the document actually contains one.",
+  "config.mermaidScriptUrl": "Where to load mermaid.js from. Point it at a local copy to make exported files work offline.",
+  "config.askForPath": "Always ask where to save: a file name for HTML, a folder for images. When off, files are written next to the Markdown file.",
+  "config.overwriteWithoutAsking": "Overwrite existing files without asking (both the HTML and the images).",
+  "submenu.export": "Swimlane: export",
+  "command.exportSvg.title": "Save this diagram as SVG",
+  "command.exportPng.title": "Save this diagram as PNG",
+  "command.exportAllSvg.title": "Save every diagram as SVG",
+  "command.exportAllPng.title": "Save every diagram as PNG"
 }

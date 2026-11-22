@@ -77,6 +77,78 @@ swimlane
 
 手で書くのがつらい場合は、[Swimlane GUI Studio](https://tossie85.site/tools/swimlane-gui-studio.html) のGUIで組み立てて `.swim` を書き出し、貼り付けて使うこともできます。
 
+## HTML に書き出す
+
+開いている Markdown を1枚の HTML にします（呼び出し方は[下](#書き出しの呼び出し方)）。
+
+- **図はそのまま inline SVG で入る**ので、画像ファイルは出ません
+- CSS もインラインなので、HTML 1つを渡せばそのまま読めます
+- **プレビューと同じエンジン**（VS Code の `markdown.api.render`）を通すので、見た目がズレません。
+  他の拡張が足した記法もそのまま効きます
+- **mermaid のブロックがあれば `mermaid.js` を読み込む行を足します**（表示にはネットワークが要ります）
+
+**PDF にしたいとき**は、書き出した HTML をブラウザで開いて印刷（`Ctrl+P`）し、
+「PDF として保存」を選んでください。図や表が改ページで割れないように指定してあります。
+
+## 図だけを SVG / PNG で書き出す
+
+図だけを画像にできます。右クリックとコマンドパレットのどちらからでも実行できます。
+
+| | 何をするか |
+|---|---|
+| この図を SVG で保存 | **カーソルのある** ```swimlane ブロックを1枚だけ |
+| この図を PNG で保存 | 同上。2倍の大きさで描きます |
+| すべての図を SVG で保存（連番） | 文書の中の図を上から順に `名前-1.svg` `名前-2.svg` … |
+| すべての図を PNG で保存（連番） | 同上 |
+
+**記法に誤りのある図は飛ばして、残りを書き出します。** 飛ばしたものは
+「2つめの図（28行目）: 2行目: 解釈できない行です」のように、番号・行番号・理由で知らせます。
+すべての図に誤りがあるときは、何も書かずにエラーだけ出します。
+
+SVG は拡張がそのまま書き出します。PNG は変換のために小さな画面が一瞬開いて、
+終わると自動で閉じます（canvas で描くため）。どちらも背景は白で、文字は図に埋め込まれます。
+
+保存先は既定で Markdown と同じ場所です。設定で変えられます。
+
+## 書き出しの呼び出し方
+
+**コマンドパレット**（`Ctrl+Shift+P` / `Cmd+Shift+P`）で **`swimlane`** と入力すると、5つとも出ます。
+いずれも頭に `Swimlane:` が付くので、この語で探すのが確実です。
+
+| コマンドパレットでの名前 | |
+|---|---|
+| `Swimlane: Markdown を HTML に書き出す（図も一緒に）` | 文書ごと1枚の HTML に |
+| `Swimlane: この図を SVG で保存` | カーソルのある図だけ |
+| `Swimlane: この図を PNG で保存` | 同上 |
+| `Swimlane: すべての図を SVG で保存（連番）` | 文書の中の図を全部 |
+| `Swimlane: すべての図を PNG で保存（連番）` | 同上 |
+
+ほかに2つの入り口があります。
+
+- **右クリック** … エディタの右クリックに「Swimlane: 書き出す」。中に上の4つ（HTML と SVG/PNG）
+- **エディタのタイトルバー** … HTML の書き出しだけ、ボタンとして出ます
+
+どれも**開いている Markdown のエディタ**に対して動きます。プレビューの画面に焦点があるときは、
+先にエディタ側のタブをクリックしてください（プレビューの右クリックには足せません）。
+
+## 設定
+
+`Ctrl+,`（`Cmd+,`）で設定を開き、**`swimlanePreview`** で検索すると4つ出ます。
+`settings.json` に直接書いてもかまいません。
+
+| 設定 | 既定 | 何をするか |
+|---|---|---|
+| `swimlanePreview.export.mermaid` | `true` | 書き出した HTML で mermaid の図も出す。文書に mermaid が無ければ何も足しません |
+| `swimlanePreview.export.mermaidScriptUrl` | jsDelivr の `mermaid@11.16.0` | その読み込み先。ローカルに置いた複製を指せば、オフラインでも図になります |
+| `swimlanePreview.export.askForPath` | `false` | 保存先を毎回聞く（HTML はファイル名、画像は置き場所のフォルダー）。off のときは Markdown と同じ場所に書きます |
+| `swimlanePreview.export.overwriteWithoutAsking` | `false` | 同じ名前のファイルがあっても、確認せず上書きする。繰り返し書き出すなら on が楽です |
+
+```json
+// settings.json
+"swimlanePreview.export.overwriteWithoutAsking": true,
+"swimlanePreview.export.mermaid": false
+```
+
 ## `.swim` 記法
 
 `.swim` は行ベースの簡易な記法です。行の前後の空白は無視されます。
@@ -166,6 +238,17 @@ VS Codeの `markdown.markdownItPlugins` 拡張ポイントを使い、標準プ�
 
 `swimlane.js` はDOMに依存せず解析・レイアウト計算・SVG生成ができる作りになっているため、Webview側で追加のスクリプトを実行する必要がなく、拡張機能ホスト（Node.js）側で同期的に変換しています。
 
+## 関連するもの
+
+同じ `.swim` 記法を使う仲間がいます。**図を描く部分（エンジン）は全部同じ**なので、
+どれで作った `.swim` でも、この拡張のプレビューにそのまま貼れます。
+
+| | |
+|---|---|
+| [Swimlane GUI Studio（VS Code 拡張）](https://marketplace.visualstudio.com/items?itemName=tossie85.swimlane-gui-studio) | **VS Code の中で**フォームから図を組み立てて `.swim` を書き出す。この拡張と一緒に入れると、作る→貼る→プレビュー、が VS Code だけで完結します |
+| [Swimlane GUI Studio（Web 版）](https://tossie85.site/tools/swimlane-gui-studio.html) | 同じものをブラウザで。入れずに試したいときはこちら |
+| [swimlane-diagram](https://www.npmjs.com/package/swimlane-diagram)（[GitHub](https://github.com/Tossie85/swimlane-diagram)） | 図を描いている**描画エンジン本体**。依存ゼロの1ファイルで、自分のサイトやビルドに組み込めます（npm / CDN） |
+
 ## 開発
 
 ```
@@ -173,14 +256,16 @@ npm ci
 npm test
 ```
 
-ビルドが `vendor/swimlane.js` を `media/` へ同梱し、そのうえで5件のテストが
-`swimlane` フェンスだけを図にできているかを確かめます。
+ビルドが `vendor/swimlane.js` を `media/` へ同梱し、そのうえで41件のテストが
+プレビューの差し替え・ブロックの数え方・書き出しの組み立てを確かめます。
 描画エンジンの本家は [swimlane-diagram](https://github.com/Tossie85/swimlane-diagram) で、
 `vendor/` にあるのはその複製です。`media/swimlane.js` は生成物なので持ちません。
 
 ## ライセンス
 
-MIT License. 外部通信は一切行いません。
+MIT License. **拡張そのものは外部と通信しません。**
+書き出した HTML を開いたときに限り、mermaid の図が入っていれば mermaid.js を CDN から
+読み込みます（設定で off にできます。読み込み先をローカルの複製に変えることもできます）。
 
 ---
 
@@ -262,6 +347,71 @@ swimlane
 If there's a syntax error, the preview shows the error message (with the offending line number) instead of the diagram.
 
 If writing it by hand is tedious, you can assemble the diagram in [Swimlane GUI Studio](https://tossie85.site/tools/swimlane-gui-studio.html), export the `.swim` code, and paste it in.
+
+### Exporting to HTML
+
+Turns the open Markdown file into a single HTML file.
+
+- Diagrams are embedded as **inline SVG** — no image files are written
+- The CSS is inlined too, so the one HTML file is all you need to hand over
+- It goes through **the same engine as the preview** (`markdown.api.render`), so the output
+  matches what you see, and notations added by other extensions keep working
+- If the document contains a mermaid block, a `mermaid.js` script tag is added (needs network)
+
+**For PDF**, open the exported HTML in a browser and print it (`Ctrl+P`) with "Save as PDF".
+The stylesheet keeps diagrams and tables from being split across pages.
+
+### Exporting the diagrams only (SVG / PNG)
+
+You can export the diagrams on their own, from the right-click menu or the command palette:
+
+| | What it does |
+|---|---|
+| Save this diagram as SVG | Just the ```swimlane block **the cursor is in** |
+| Save this diagram as PNG | The same, drawn at 2x |
+| Save every diagram as SVG | Every block, numbered `name-1.svg`, `name-2.svg`, … |
+| Save every diagram as PNG | The same |
+
+**Diagrams with syntax errors are skipped and the rest are written.** Each skipped one is
+reported with its number, its line in the document and the reason. If every diagram is
+broken, nothing is written and only the error is shown.
+
+SVG is written directly. PNG needs a canvas, so a small window opens for a moment and
+closes itself when the conversion is done. Both have a white background and embedded text.
+
+By default the files are written next to the Markdown file.
+
+### Running the export
+
+Open the command palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type **`swimlane`** — all five
+commands are listed under the `Swimlane:` category.
+
+| In the command palette | |
+|---|---|
+| `Swimlane: Export Markdown to HTML (with diagrams)` | The whole document as one HTML file |
+| `Swimlane: Save this diagram as SVG` | Just the diagram the cursor is in |
+| `Swimlane: Save this diagram as PNG` | The same |
+| `Swimlane: Save every diagram as SVG` | Every diagram in the document |
+| `Swimlane: Save every diagram as PNG` | The same |
+
+There are two other entry points:
+
+- **Right-click** in the editor — "Swimlane: export", with the four export entries inside
+- **The editor title bar** — a button for the HTML export
+
+They all act on the **Markdown editor**, so if the preview pane has focus, click the editor tab
+first (VS Code does not let extensions add entries to the preview's own context menu).
+
+### Settings
+
+Press `Ctrl+,` (`Cmd+,`) and search for **`swimlanePreview`**, or edit `settings.json` directly.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `swimlanePreview.export.mermaid` | `true` | Render mermaid blocks in the exported HTML. Nothing is added when the document has none |
+| `swimlanePreview.export.mermaidScriptUrl` | jsDelivr `mermaid@11.16.0` | Where mermaid.js is loaded from; point at a local copy for offline use |
+| `swimlanePreview.export.askForPath` | `false` | Always ask where to save (a file name for HTML, a folder for images) |
+| `swimlanePreview.export.overwriteWithoutAsking` | `false` | Overwrite existing files without asking. Handy when you export repeatedly |
 
 ### `.swim` syntax
 
@@ -352,6 +502,17 @@ This extension uses VS Code's `markdown.markdownItPlugins` extension point to in
 
 Because `swimlane.js` can parse, compute layout, and generate SVG without touching the DOM, there's no need to run extra scripts in the webview — the conversion happens synchronously on the extension host (Node.js) side.
 
+### Related projects
+
+They all share the same `.swim` notation and **the same rendering engine**, so a `.swim`
+file written in any of them renders in this preview as-is.
+
+| | |
+|---|---|
+| [Swimlane GUI Studio (VS Code extension)](https://marketplace.visualstudio.com/items?itemName=tossie85.swimlane-gui-studio) | Build a diagram from forms **inside VS Code** and export the `.swim` code. With this extension installed too, you never leave the editor |
+| [Swimlane GUI Studio (web)](https://tossie85.site/tools/swimlane-gui-studio.html) | The same tool in a browser, if you would rather not install anything |
+| [swimlane-diagram](https://www.npmjs.com/package/swimlane-diagram) ([GitHub](https://github.com/Tossie85/swimlane-diagram)) | The rendering engine itself — one dependency-free file you can drop into your own site or build (npm / CDN) |
+
 ### Development
 
 ```
@@ -359,11 +520,13 @@ npm ci
 npm test
 ```
 
-The build copies `vendor/swimlane.js` into `media/`, then five tests check that only
-`swimlane` fences are turned into diagrams. The engine itself lives in
+The build copies `vendor/swimlane.js` into `media/`, then 41 tests check the preview
+replacement, the block scanner and the exporters. The engine itself lives in
 [swimlane-diagram](https://github.com/Tossie85/swimlane-diagram); `vendor/` holds a copy,
 and `media/swimlane.js` is generated, not committed.
 
 ### License
 
-MIT License. This extension makes no external network requests.
+MIT License. **The extension itself makes no external network requests.**
+Only an exported HTML file does, and only when it contains a mermaid diagram: it loads
+mermaid.js from a CDN (you can turn that off, or point it at a local copy).

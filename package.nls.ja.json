@@ -1,4 +1,15 @@
 {
   "extension.displayName": "Swimlane Diagram Preview",
-  "extension.description": "VS Code の標準Markdownプレビューで ```swimlane フェンスコードブロックをその場でスイムレーン図として描画します。"
+  "extension.description": "VS Code の標準Markdownプレビューで ```swimlane フェンスコードブロックをスイムレーン図として描画し、文書の HTML 書き出しや図の SVG / PNG 書き出しもできます。",
+  "command.category": "Swimlane",
+  "command.exportHtml.title": "Markdown を HTML に書き出す（図も一緒に）",
+  "config.mermaid": "書き出した HTML で mermaid.js を読み込み、mermaid のブロックを図にします。文書に mermaid が無ければスクリプトは足しません。",
+  "config.mermaidScriptUrl": "mermaid.js の読み込み先。ローカルに置いた複製を指せば、オフラインでも図が出ます。",
+  "config.askForPath": "保存先を毎回聞きます（HTML はファイル名、画像は置き場所のフォルダー）。off のときは Markdown と同じ場所に書きます。",
+  "config.overwriteWithoutAsking": "同じ名前のファイルがあっても、確認せずに上書きします（HTML も画像も）。",
+  "submenu.export": "Swimlane: 書き出す",
+  "command.exportSvg.title": "この図を SVG で保存",
+  "command.exportPng.title": "この図を PNG で保存",
+  "command.exportAllSvg.title": "すべての図を SVG で保存（連番）",
+  "command.exportAllPng.title": "すべての図を PNG で保存（連番）"
 }

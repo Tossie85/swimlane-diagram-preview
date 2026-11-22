@@ -2,7 +2,7 @@
   "name": "swimlane-diagram-preview",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "publisher": "tossie85",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -25,7 +25,9 @@
     "diagram",
     "swimlane",
     "preview",
-    "flowchart"
+    "flowchart",
+    "export",
+    "html"
   ],
   "activationEvents": [],
   "main": "./extension.js",
@@ -33,11 +35,124 @@
     "markdown.markdownItPlugins": true,
     "markdown.previewStyles": [
       "./media/swimlane-preview.css"
+    ],
+    "commands": [
+      {
+        "command": "swimlane-preview.exportHtml",
+        "title": "%command.exportHtml.title%",
+        "category": "Swimlane"
+      },
+      {
+        "command": "swimlane-preview.exportSvg",
+        "title": "%command.exportSvg.title%",
+        "category": "Swimlane"
+      },
+      {
+        "command": "swimlane-preview.exportPng",
+        "title": "%command.exportPng.title%",
+        "category": "Swimlane"
+      },
+      {
+        "command": "swimlane-preview.exportAllSvg",
+        "title": "%command.exportAllSvg.title%",
+        "category": "Swimlane"
+      },
+      {
+        "command": "swimlane-preview.exportAllPng",
+        "title": "%command.exportAllPng.title%",
+        "category": "Swimlane"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "swimlane-preview.exportHtml"
+        },
+        {
+          "command": "swimlane-preview.exportSvg"
+        },
+        {
+          "command": "swimlane-preview.exportPng"
+        },
+        {
+          "command": "swimlane-preview.exportAllSvg"
+        },
+        {
+          "command": "swimlane-preview.exportAllPng"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "swimlane-preview.export",
+          "when": "editorLangId == markdown",
+          "group": "swimlane@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "swimlane-preview.exportHtml",
+          "when": "editorLangId == markdown",
+          "group": "1_run"
+        }
+      ],
+      "swimlane-preview.export": [
+        {
+          "command": "swimlane-preview.exportHtml",
+          "group": "1_html"
+        },
+        {
+          "command": "swimlane-preview.exportSvg",
+          "group": "2_one"
+        },
+        {
+          "command": "swimlane-preview.exportPng",
+          "group": "2_one"
+        },
+        {
+          "command": "swimlane-preview.exportAllSvg",
+          "group": "3_all"
+        },
+        {
+          "command": "swimlane-preview.exportAllPng",
+          "group": "3_all"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%extension.displayName%",
+      "properties": {
+        "swimlanePreview.export.mermaid": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.mermaid%"
+        },
+        "swimlanePreview.export.mermaidScriptUrl": {
+          "type": "string",
+          "default": "https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.esm.min.mjs",
+          "markdownDescription": "%config.mermaidScriptUrl%"
+        },
+        "swimlanePreview.export.askForPath": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.askForPath%"
+        },
+        "swimlanePreview.export.overwriteWithoutAsking": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%config.overwriteWithoutAsking%"
+        }
+      }
+    },
+    "submenus": [
+      {
+        "id": "swimlane-preview.export",
+        "label": "%submenu.export%"
+      }
     ]
   },
   "scripts": {
     "build": "node build/make-bundle.mjs",
-    "test": "node build/make-bundle.mjs && node test/plugin.test.js",
+    "test": "node build/make-bundle.mjs && node test/plugin.test.js && node test/blocks.test.js && node test/export.test.js",
     "vscode:prepublish": "node build/make-bundle.mjs"
   },
   "devDependencies": {
