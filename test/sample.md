@@ -9,8 +9,8 @@ swimlane
     title "受注フロー"
     direction LR
 
-    lane customer "顧客" #E3F2FD
-    lane sales "営業部" #FFF9C4
+    lane customer "顧客" color=#E3F2FD
+    lane sales "営業部" color=#FFF9C4
 
     node start1 "" lane=customer shape=startdot
     node n1 "申込を送る" lane=customer

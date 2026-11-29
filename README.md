@@ -13,9 +13,9 @@ swimlane
     title "受注から入金までの流れ"
     direction TB
 
-    lane sales "営業" #FFF1E0
-    lane back "業務" #E6EFFC
-    lane ware "倉庫" #E7F6EC
+    lane sales "営業" color=#FFF1E0
+    lane back "業務" color=#E6EFFC
+    lane ware "倉庫" color=#E7F6EC
 
     phase p1 "受付"
     phase p2 "出荷"
@@ -163,14 +163,17 @@ SVG は拡張がそのまま書き出します。PNG は変換のために小さ
 ### lane（レーン）
 
 ```
-lane <id> "<ラベル>" [#RRGGBB]
+lane <id> "<ラベル>" [color=<色>]
 ```
 
 | 項目 | 説明 |
 |---|---|
 | `<id>` | レーンを識別するID。`node` の `lane=` から参照する。必須 |
 | `"<ラベル>"` | レーン名。省略時は `<id>` がそのまま表示名になる |
-| `#RRGGBB` | レーンの背景色（16進カラーコード、`#RGB`〜8桁まで可）。省略可 |
+| `color=` | レーンの背景色。省略可。書き方は[色の書き方](#色の書き方) |
+
+レーンだけは `lane sales "営業部" #FFF9C4` のように `color=` を省いた昔からの形も読めます。
+互換のために残しているもので、**この形で読めるのは16進だけ**です。
 
 ### phase（フェーズ）
 
@@ -198,7 +201,7 @@ node <id> "<ラベル>" [lane=<laneId>] [phase=<phaseId>] [shape=<shape>] [color
 | `lane=` | 所属するレーンのID。省略時は先頭のレーンに属する |
 | `phase=` | 所属するフェーズのID。省略可 |
 | `shape=` | 図形の種類。省略時は `process` |
-| `color=` | ノードの塗り色（16進カラーコード）。省略可 |
+| `color=` | ノードの塗り色。省略可 |
 
 `shape=` に指定できる値:
 
@@ -215,7 +218,7 @@ node <id> "<ラベル>" [lane=<laneId>] [phase=<phaseId>] [shape=<shape>] [color
 ### edge（接続）
 
 ```
-<fromId> -> <toId> ["<ラベル>"] [color=#RRGGBB]
+<fromId> -> <toId> ["<ラベル>"] [color=<色>]
 ```
 
 | 記法 | 意味 |
@@ -225,12 +228,25 @@ node <id> "<ラベル>" [lane=<laneId>] [phase=<phaseId>] [shape=<shape>] [color
 | `=>` | 太い実線の矢印 |
 | `==>` | 太い破線の矢印 |
 | `"<ラベル>"` | 接続線上に表示するテキスト。省略可 |
-| `color=#RRGGBB` | 線の色。矢じりとラベルの枠も同じ色になる。省略可 |
+| `color=` | 線の色。矢じりとラベルの枠も同じ色になる。省略可 |
 
 線が1本なら実線、2本なら破線。`=` にすると太くなります。
 Mermaid のフローチャートでは `-->` が実線・`==>` が太い実線ですが、こちらはどちらも逆の意味です。
 
 `<fromId>` / `<toId>` は `node` で定義した `<id>` を参照します。未定義のIDを指定した場合や、`lane=` / `phase=` が未定義のIDを参照している場合は、プレビュー上にエラーとして表示されます。
+
+### 色の書き方
+
+`color=` に書けるのは次の3つです。`lane` / `node` / `edge` で共通です。
+
+| 書き方 | 例 |
+|---|---|
+| 16進 | `#F60` / `#FF6600` / `#FF6600CC`（3・4・6・8桁） |
+| 色名 | `tomato` / `rebeccapurple`（CSSの色名147語と `transparent`。大文字小文字は問いません） |
+| 関数形 | `rgb(255,102,0)` / `hsl(24,100%,50%)`（**空白を入れずに**書いてください） |
+
+どれにも当てはまらない値は、行番号つきのエラーとして表示されます。色名と関数形が読めるのは
+`swimlane.js` 1.5.0 からです。
 
 ## しくみ
 
@@ -284,9 +300,9 @@ swimlane
     title "From order to payment"
     direction TB
 
-    lane sales "Sales" #FFF1E0
-    lane back "Back office" #E6EFFC
-    lane ware "Warehouse" #E7F6EC
+    lane sales "Sales" color=#FFF1E0
+    lane back "Back office" color=#E6EFFC
+    lane ware "Warehouse" color=#E7F6EC
 
     phase p1 "Intake"
     phase p2 "Fulfillment"
@@ -427,14 +443,17 @@ Attribute values (`lane=`, `phase=`, `shape=`, `color=`, etc.) are parsed as whi
 #### lane
 
 ```
-lane <id> "<label>" [#RRGGBB]
+lane <id> "<label>" [color=<color>]
 ```
 
 | Field | Description |
 |---|---|
 | `<id>` | ID identifying the lane, referenced from a `node`'s `lane=`. Required |
 | `"<label>"` | The lane's display name. Defaults to `<id>` if omitted |
-| `#RRGGBB` | Background color of the lane (hex, `#RGB` up to 8 digits). Optional |
+| `color=` | Background color of the lane. Optional — see [Writing colors](#writing-colors) |
+
+A lane also reads the older form with a bare hex at the end (`lane sales "Sales" #FFF9C4`),
+kept for compatibility — and **that form reads hex only**.
 
 #### phase
 
@@ -462,7 +481,7 @@ node <id> "<label>" [lane=<laneId>] [phase=<phaseId>] [shape=<shape>] [color=#RR
 | `lane=` | ID of the lane this node belongs to. Defaults to the first lane if omitted |
 | `phase=` | ID of the phase this node belongs to. Optional |
 | `shape=` | The node's shape. Defaults to `process` |
-| `color=` | Fill color of the node (hex). Optional |
+| `color=` | Fill color of the node. Optional |
 
 Values accepted by `shape=`:
 
@@ -479,7 +498,7 @@ Values accepted by `shape=`:
 #### edge
 
 ```
-<fromId> -> <toId> ["<label>"] [color=#RRGGBB]
+<fromId> -> <toId> ["<label>"] [color=<color>]
 ```
 
 | Notation | Meaning |
@@ -489,12 +508,25 @@ Values accepted by `shape=`:
 | `=>` | Thick solid arrow |
 | `==>` | Thick dashed arrow |
 | `"<label>"` | Text shown on the connecting line. Optional |
-| `color=#RRGGBB` | Line colour. The arrowhead and the label border follow it. Optional |
+| `color=` | Line colour. The arrowhead and the label border follow it. Optional |
 
 One line means solid, two mean dashed, and `=` makes it thick.
 In Mermaid flowcharts `-->` is solid and `==>` is a thick solid line; here both mean the opposite.
 
 `<fromId>` / `<toId>` reference the `<id>`s defined with `node`. If an ID is undefined, or a `lane=` / `phase=` references an ID that hasn't been declared, the preview shows an error instead of the diagram.
+
+#### Writing colors
+
+`color=` takes one of three forms, the same for `lane`, `node` and `edge`.
+
+| Form | Example |
+|---|---|
+| Hex | `#F60` / `#FF6600` / `#FF6600CC` (3, 4, 6 or 8 digits) |
+| Name | `tomato` / `rebeccapurple` (the 147 CSS color names plus `transparent`; case does not matter) |
+| Function | `rgb(255,102,0)` / `hsl(24,100%,50%)` — write them **without spaces** |
+
+Anything else is reported as an error with its line number. Names and function forms need
+`swimlane.js` 1.5.0 or newer.
 
 ### How it works
 
